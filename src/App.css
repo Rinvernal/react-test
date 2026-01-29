@@ -33,28 +33,24 @@
   }
 }
 
-.card {
-  padding: 2em;
-}
-
-/*.read-the-docs {
-  color: #888;
-}*/
 .container {
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 100vh;
   background-color: #ffffff;
+  transition: background-color 0.4s ease;
 }
 
 .card {
+  position: relative; /* Додаємо сюди, щоб не плодити класи */
   background: rgb(231, 245, 255);
   padding: 2rem;
   border-radius: 15px;
   box-shadow: 0 10px 25px rgba(0,0,0,0.1);
   text-align: center;
   width: 300px;
+  transition: all 0.4s ease; /* Плавність для всього одразу */
 }
 
 .avatar {
@@ -110,11 +106,105 @@ button:hover {
 .contacts {
   margin-top: 1.5rem;
   padding-top: 1rem;
-  border-top: 1px solid #eee;
+  border-top: 1px solid #7076a7;
   animation: fadeIn 0.5s ease-in; /* Маленька анімація появи */
 }
 
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(-10px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+  position: relative; /* Це "якір" для кнопки */
+  /* інші твої стилі... */
+}
+
+.theme-toggle-wrapper {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  z-index: 10;
+}
+
+/* Основний контейнер перемикача */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 24px;
+}
+
+/* Ховаємо стандартний чекбокс */
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* Фон повзунка (сірий за замовчуванням) */
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #ccc !important; /* Лишаємо сірим */
+  transition: .4s;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; /* Сонце спочатку праворуч */
+  padding: 0 5px;
+  border-radius: 34px;
+}
+
+.slider.round {
+  border-radius: 34px;
+}
+
+/* Кружечок, який рухається */
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;   /* Початкова позиція зліва */
+  bottom: 3px;
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Стиль іконки всередині */
+.slider .icon {
+  font-size: 12px;
+  margin-left: auto; /* Початкова позиція іконки */
+  transition: .4s;
+  z-index: 1;
+}
+
+input:checked + .slider .icon {
+  margin-left: 0;
+  margin-right: auto; /* Місяць стрибає вліво */
+}
+
+/* Також переконайся, що фон НЕ стає чорним при кліку (заміни рядок 186-188) */
+input:checked + .slider:before {
+  transform: translateX(26px) !important; /* Примусовий рух вправо */
+}
+
+
+.container.dark-mode .card.dark-card {
+  background: #1a1a1a !important;
+  background-color: #1a1a1a !important;
+  color: #ffffff !important;
+}
+.container.dark-mode .card.dark-card * {
+  color: #ffffff !important;
+}
+
+/* Оновлюємо колір тексту імені та ролі в темному режимі */
+.dark-card h1, 
+.dark-card p, 
+.dark-card .role {
+  color: #ffffff !important;
 }
