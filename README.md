@@ -2,7 +2,8 @@
 
 A minimalist, high-performance interactive business card built with **React**. This project demonstrates my ability to handle application states and create seamless UI transitions.
 
-### 🔗 [Live Demo Link]
+### 🔗 Live Demo Link
+        https://business-card-react-mu.vercel.app/
 
 ---
 
